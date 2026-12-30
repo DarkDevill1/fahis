@@ -53,4 +53,5 @@
     <string name="usb_unsupported">Found %1$s. This app can talk to standard USB serial adapters only, not this chip yet.</string>
     <string name="usb_none">No USB adapter plugged in.</string>
     <string name="usb_permission">Android asked whether to allow the USB adapter.</string>
+    <string name="gauge_coolant">Coolant</string>
 </resources>

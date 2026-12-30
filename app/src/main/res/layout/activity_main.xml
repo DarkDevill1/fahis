@@ -196,6 +196,31 @@
                 android:textAllCaps="false"
                 android:textSize="15sp" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="138dp"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <com.darkdevill.fahis.ui.Gauge
+                    android:id="@+id/gauge_rpm"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <com.darkdevill.fahis.ui.Gauge
+                    android:id="@+id/gauge_speed"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <com.darkdevill.fahis.ui.Gauge
+                    android:id="@+id/gauge_coolant"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
             <com.darkdevill.fahis.ui.LiveChart
                 android:id="@+id/chart_rpm"
                 android:layout_width="match_parent"

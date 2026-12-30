@@ -53,4 +53,5 @@
     <string name="usb_unsupported">تم العثور على %1$s. التطبيق يتعامل مع وصلات USB القياسية فقط، وليس هذه الشريحة بعد.</string>
     <string name="usb_none">لا توجد وصلة USB موصولة.</string>
     <string name="usb_permission">أندرويد يسأل عن السماح بالوصلة.</string>
+    <string name="gauge_coolant">التبريد</string>
 </resources>

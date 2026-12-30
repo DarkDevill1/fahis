@@ -30,7 +30,7 @@ These are rendered from the app's real layouts by the test suite, not mocked up.
 
 ## Install
 
-Download `fahis-0.1.4.apk` from the latest release and open it on the phone.
+Download `fahis-0.1.5.apk` from the latest release and open it on the phone.
 Android will ask you to allow installing from this source; that is normal for an
 app that is not on the Play Store.
 
@@ -52,6 +52,8 @@ The app needs Android 7.0 or newer.
 - Stored, pending and permanent trouble codes
 - Live values: engine speed, vehicle speed, coolant temperature, module voltage,
   throttle position, and more in the PID table
+- Three gauges, engine speed, vehicle speed and coolant, with the number and the
+  arc that says where it sits
 - Two live charts, engine speed and vehicle speed, that keep the last few hundred
   samples so you can see whether a value is climbing or settling
 

@@ -80,6 +80,9 @@ public class MainActivity extends Activity {
     private TextView codesEmpty;
     private LinearLayout codesContainer;
     private LinearLayout liveContainer;
+    private Gauge gaugeRpm;
+    private Gauge gaugeSpeed;
+    private Gauge gaugeCoolant;
     private LiveChart chartRpm;
     private LiveChart chartSpeed;
     private Button connectButton;
@@ -108,6 +111,12 @@ public class MainActivity extends Activity {
         liveContainer = findViewById(R.id.live_container);
         chartRpm = findViewById(R.id.chart_rpm);
         chartSpeed = findViewById(R.id.chart_speed);
+        gaugeRpm = findViewById(R.id.gauge_rpm);
+        gaugeSpeed = findViewById(R.id.gauge_speed);
+        gaugeCoolant = findViewById(R.id.gauge_coolant);
+        gaugeRpm.configure(getString(R.string.chart_rpm), "rpm", 0, 7000, 0xFF2F6BFF, true);
+        gaugeSpeed.configure(getString(R.string.chart_speed), "km/h", 0, 180, 0xFF2E7D32, true);
+        gaugeCoolant.configure(getString(R.string.gauge_coolant), "C", 40, 120, 0xFFB26A00, true);
         chartRpm.configure(getString(R.string.chart_rpm), "rpm", 0xFF2F6BFF);
         chartSpeed.configure(getString(R.string.chart_speed), "km/h", 0xFF2E7D32);
         connectButton = findViewById(R.id.connect_button);
@@ -450,6 +459,15 @@ public class MainActivity extends Activity {
         }
         if (values.containsKey("speed")) {
             chartSpeed.push(values.get("speed").floatValue());
+        }
+        if (values.containsKey("rpm")) {
+            gaugeRpm.setValue(values.get("rpm"));
+        }
+        if (values.containsKey("speed")) {
+            gaugeSpeed.setValue(values.get("speed"));
+        }
+        if (values.containsKey("coolant")) {
+            gaugeCoolant.setValue(values.get("coolant"));
         }
         if (recording != null) {
             recording.add(System.currentTimeMillis(), values);
