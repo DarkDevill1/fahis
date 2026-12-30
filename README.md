@@ -30,7 +30,7 @@ These are rendered from the app's real layouts by the test suite, not mocked up.
 
 ## Install
 
-Download `fahis-0.1.0.apk` from the latest release and open it on the phone.
+Download `fahis-0.1.1.apk` from the latest release and open it on the phone.
 Android will ask you to allow installing from this source; that is normal for an
 app that is not on the Play Store.
 
