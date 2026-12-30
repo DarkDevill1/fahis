@@ -37,13 +37,26 @@ public class CodeDetailTest {
 
     @Test
     public void arabicTextIsAuthoredForEveryDetailedCode() {
-        for (String code : new String[] {"P0300", "P0301", "P0171", "P0420", "P0128", "P0335", "P0101", "P0455"}) {
+        for (String code : new String[] {"P0300", "P0301", "P0302", "P0303", "P0304", "P0171", "P0172", "P0174",
+                "P0420", "P0128", "P0335", "P0101", "P0100", "P0113", "P0117", "P0401", "P0442", "P0455",
+                "P0500", "P0505", "P0562", "P0700", "U0100", "U0121"}) {
             CodeDetail.Detail detail = CodeDetail.forCode(code);
             assertTrue(code, detail.detailed);
             assertTrue(code, hasArabic(detail.driveAr));
             for (String cause : detail.causesAr) {
                 assertTrue(code + " cause", hasArabic(cause));
             }
+        }
+    }
+
+    @Test
+    public void everyCodeInTheDecodeTableHasALongForm() {
+        // If a code is explained on the codes screen it should also open into the
+        // full explanation, otherwise the app promises more than it delivers.
+        for (String code : new String[] {"P0100", "P0101", "P0113", "P0117", "P0128", "P0171", "P0172", "P0174",
+                "P0300", "P0301", "P0302", "P0303", "P0304", "P0325", "P0335", "P0340", "P0401", "P0420",
+                "P0442", "P0455", "P0500", "P0505", "P0562", "P0600", "P0700", "P0740", "C0035", "U0100", "U0121"}) {
+            assertTrue("no long form for " + code, CodeDetail.hasDetail(code));
         }
     }
 

@@ -30,7 +30,7 @@ These are rendered from the app's real layouts by the test suite, not mocked up.
 
 ## Install
 
-Download `fahis-0.1.1.apk` from the latest release and open it on the phone.
+Download `fahis-0.1.2.apk` from the latest release and open it on the phone.
 Android will ask you to allow installing from this source; that is normal for an
 app that is not on the Play Store.
 
@@ -65,10 +65,12 @@ The app needs Android 7.0 or newer.
 - One or two YouTube searches built for that exact fault, so the links never go
   stale
 
-Eight codes carry the full written explanation (P0300, P0301, P0171, P0420,
-P0128, P0335, P0101, P0455). Every other code still decodes, and gets its system,
-its severity and a structural explanation, plus the video searches; it says
-plainly that the long form is not written for it yet instead of inventing detail.
+All 29 codes in the built-in table carry the full written explanation in both
+languages: the misfire family, the fuel trim and air metering codes, the catalyst
+and evaporative codes, the idle, speed, voltage, transmission, ABS and network
+codes. A code outside the table still decodes, gets its system, its severity and a
+structural explanation, and says plainly that the long form is not written for it
+rather than inventing detail.
 
 ## Reports and history
 
@@ -91,10 +93,11 @@ git.
 
     gradle test
 
-44 tests: the adapter protocol and its reply shapes, VIN assembly from a
+45 tests: the adapter protocol and its reply shapes, VIN assembly from a
 multi-frame answer, the three code categories, the readiness bits, the live PID
-scaling, the clear confirmation, the bilingual explanations, the video links, the
-history file including a half-written line, and the reports. Seven of them render
+scaling, the clear confirmation, the bilingual explanations and their coverage of the whole
+decode table, the video links, the history file including a half-written line, and
+the reports. Seven of them render
 the screens and the report pages off-device and write the PNGs in `docs/`.
 
 ## What is not verified, and what is not there

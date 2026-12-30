@@ -19,8 +19,8 @@ android {
         applicationId = "com.darkdevill.fahis"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "0.1.2"
     }
 
     signingConfigs {
