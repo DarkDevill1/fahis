@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#12151C</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="panel_light">#F2F4F8</color>
+    <color name="panel_dark">#1A1F29</color>
+    <color name="accent">#2F6BFF</color>
+    <color name="accent_dark">#7C9CFF</color>
+    <color name="danger">#C62828</color>
+    <color name="danger_dark">#FF6B6B</color>
+    <color name="warn">#B26A00</color>
+    <color name="warn_dark">#FFB74D</color>
+    <color name="muted_light">#5A6272</color>
+    <color name="muted_dark">#A6B0C3</color>
+</resources>

@@ -1,0 +1,112 @@
+# Fahis
+
+An Android app that reads a car through a cheap ELM327 adapter and explains what
+is wrong, in Arabic and English at the same time.
+
+Pair a Bluetooth ELM327, open the app, and it reads the VIN, the warning light,
+the readiness monitors, and the stored, pending and permanent trouble codes. Tap
+any code and you get what it means in both languages, the likely causes in order,
+what to check first, whether it is safe to keep driving, what it usually costs in
+Egypt, and video searches for that exact fault.
+
+Everything stays on the phone. No account, no server, no upload.
+
+## Screenshots
+
+These are rendered from the app's real layouts by the test suite, not mocked up.
+
+| Vehicle and codes, English | Arabic, full RTL |
+| --- | --- |
+| ![main screen, English](docs/main-en.png) | ![main screen, Arabic](docs/main-ar.png) |
+| ![code detail, English](docs/code-en.png) | ![code detail, Arabic](docs/code-ar.png) |
+
+| History, per vehicle | The report, page one |
+| --- | --- |
+| ![history](docs/history-en.png) | ![report](docs/report-page-1.png) |
+
+## Install
+
+Download `fahis-0.1.0.apk` from the latest release and open it on the phone.
+Android will ask you to allow installing from this source; that is normal for an
+app that is not on the Play Store.
+
+The app needs Android 7.0 or newer.
+
+## Using it
+
+1. Pair the ELM327 in the phone's Bluetooth settings first. The app picks from
+   the paired devices; it does not scan or pair for you.
+2. Open Fahis and press Connect adapter.
+3. With no adapter in hand, press Open the demo car: it fills the screen from a
+   recorded session so you can see what the app does.
+
+## What it reads
+
+- VIN, from the multi-frame reply
+- MIL state, stored code count, and which readiness monitors are supported and
+  which are not ready yet
+- Stored, pending and permanent trouble codes
+- Live values: engine speed, vehicle speed, coolant temperature, module voltage,
+  throttle position, and more in the PID table
+
+## What a code gives you
+
+- The meaning in English and Arabic
+- The likely causes, ranked
+- What to check first
+- Whether it is safe to keep driving, with the reason
+- A typical Egyptian repair cost as a range, marked as an estimate and not a quote
+- One or two YouTube searches built for that exact fault, so the links never go
+  stale
+
+Eight codes carry the full written explanation (P0300, P0301, P0171, P0420,
+P0128, P0335, P0101, P0455). Every other code still decodes, and gets its system,
+its severity and a structural explanation, plus the video searches; it says
+plainly that the long form is not written for it yet instead of inventing detail.
+
+## Reports and history
+
+The Share report button writes a PDF and a text version to the app's cache and
+opens the system share sheet, so a report goes to a mechanic over WhatsApp with
+the Arabic intact. Every read is saved on the phone, grouped by VIN, and the
+History screen shows each car with its last codes.
+
+## Build it yourself
+
+    export JAVA_HOME=/path/to/jdk17
+    gradle assembleDebug
+
+Needs Android SDK platform 34 and build-tools 34.0.0, and a `local.properties`
+pointing at the SDK. To build a signed release, add a `keystore.properties` with
+`storeFile`, `storePassword`, `keyAlias` and `keyPassword`; the file is ignored by
+git.
+
+## Tests
+
+    gradle test
+
+39 tests: the adapter protocol and its reply shapes, VIN assembly from a
+multi-frame answer, the three code categories, the readiness bits, the live PID
+scaling, the clear confirmation, the bilingual explanations, the video links, the
+history file including a half-written line, and the reports. Six of them render
+the screens and the report page off-device and write the PNGs in `docs/`.
+
+## What is not verified, and what is not there
+
+This app was built on a machine with no Bluetooth radio, no Android phone and no
+emulator. So:
+
+- The Bluetooth Classic SPP transport has never talked to a real adapter. It is
+  written to the documented protocol and its parsing is covered by the tests
+  against an emulator, but the first real connection will be the first real test.
+- USB serial adapters are not supported yet.
+- Nothing has been run on a phone. The screens are verified as rendered images,
+  not as a running app.
+- The PDF is generated with Android's own PdfDocument. The layout is verified as
+  images; the PDF file itself can only be produced on a device.
+- Arabic inside the PDF depends on Android's text shaping, which is correct on a
+  device; the off-device renderer used for the screenshots draws Arabic letters
+  unjoined, so that page is worth one look on a phone.
+
+No ECU programming, coding or tuning. The app reads. It clears codes only from a
+confirmation that says what clearing hides.

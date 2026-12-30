@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/app_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tagline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tagline"
+                    android:textSize="14sp"
+                    android:textColor="?android:attr/textColorSecondary" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/language_button"
+                style="@android:style/Widget.Material.Button.Borderless"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:text="@string/language_button"
+                android:textAllCaps="false"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/theme_button"
+                style="@android:style/Widget.Material.Button.Borderless"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:text="@string/theme_button"
+                android:textAllCaps="false"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="8dp"
+            android:padding="16dp"
+            android:background="@drawable/panel">
+
+            <TextView style="@style/SectionTitle" android:text="@string/status_title" />
+
+            <LinearLayout style="@style/StatusRow">
+                <TextView style="@style/RowLabel" android:text="@string/label_adapter" />
+                <TextView android:id="@+id/value_adapter" style="@style/RowValue" android:text="@string/not_connected" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/StatusRow">
+                <TextView style="@style/RowLabel" android:text="@string/label_protocol" />
+                <TextView android:id="@+id/value_protocol" style="@style/RowValue" android:text="-" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/StatusRow">
+                <TextView style="@style/RowLabel" android:text="@string/label_vin" />
+                <TextView android:id="@+id/value_vin" style="@style/RowValue" android:text="-" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/StatusRow">
+                <TextView style="@style/RowLabel" android:text="@string/label_mil" />
+                <TextView android:id="@+id/value_mil" style="@style/RowValue" android:text="-" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/StatusRow">
+                <TextView style="@style/RowLabel" android:text="@string/label_codes" />
+                <TextView android:id="@+id/value_codes" style="@style/RowValue" android:text="-" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/connect_button"
+                style="@style/PrimaryButton"
+                android:text="@string/connect" />
+
+            <Button
+                android:id="@+id/share_button"
+                style="@style/PrimaryButton"
+                android:backgroundTint="#1F2A44"
+                android:text="@string/share_report"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/history_button"
+                style="@android:style/Widget.Material.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/history_button"
+                android:textAllCaps="false"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/demo_button"
+                style="@android:style/Widget.Material.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/use_demo"
+                android:textAllCaps="false"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- codes -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp"
+            android:padding="16dp"
+            android:background="@drawable/panel">
+
+            <TextView style="@style/SectionTitle" android:text="@string/codes_title" />
+
+            <TextView
+                android:id="@+id/codes_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/no_codes"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/codes_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- live -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp"
+            android:padding="16dp"
+            android:background="@drawable/panel">
+
+            <TextView style="@style/SectionTitle" android:text="@string/live_title" />
+
+            <LinearLayout
+                android:id="@+id/live_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
