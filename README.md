@@ -15,26 +15,30 @@ Everything stays on the phone. No account, no server, no upload.
 
 These are rendered from the app's real layouts by the test suite, not mocked up.
 
-| Vehicle and codes, English | Arabic, full RTL |
+| Vehicle and codes, light | The same screen, Arabic and RTL |
 | --- | --- |
-| ![main screen, English](docs/main-en.png) | ![main screen, Arabic](docs/main-ar.png) |
-| ![code detail, English](docs/code-en.png) | ![code detail, Arabic](docs/code-ar.png) |
+| ![main screen, light](docs/main-en.png) | ![main screen, Arabic](docs/main-ar.png) |
 
-| History, per vehicle | History, Arabic |
+| Dark theme | One code, both languages |
 | --- | --- |
-| ![history](docs/history-en.png) | ![history, Arabic](docs/history-ar.png) |
+| ![main screen, dark](docs/main-dark.png) | ![code detail, English](docs/code-en.png) |
 
-| The report, page one | The report, page two |
+| The same code in Arabic | History per vehicle |
 | --- | --- |
-| ![report](docs/report-page-1.png) | ![report, page two](docs/report-page-2.png) |
+| ![code detail, Arabic](docs/code-ar.png) | ![history](docs/history-en.png) |
+
+| History in Arabic | The report, page one |
+| --- | --- |
+| ![history, Arabic](docs/history-ar.png) | ![report](docs/report-page-1.png) |
 
 ## Install
 
-Download `fahis-0.1.5.apk` from the latest release and open it on the phone.
+Download `fahis-0.1.6.apk` from the latest release and open it on the phone.
 Android will ask you to allow installing from this source; that is normal for an
 app that is not on the Play Store.
 
-The app needs Android 7.0 or newer.
+The app needs Android 7.0 or newer. It runs in light, dark or system theme, and the
+language switches between Arabic and English from the top of the screen.
 
 ## Using it
 

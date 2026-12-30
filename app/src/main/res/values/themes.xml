@@ -7,6 +7,8 @@
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:statusBarColor">@color/paper</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="panelFill">#F7F8FB</item>
+        <item name="panelStroke">#E3E6EE</item>
     </style>
 
     <style name="Theme.Fahis.Dark" parent="@android:style/Theme.Material.NoActionBar">
@@ -16,6 +18,8 @@
         <item name="android:colorAccent">@color/accent_dark</item>
         <item name="android:statusBarColor">@color/ink</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="panelFill">#161B24</item>
+        <item name="panelStroke">#232B38</item>
     </style>
 
     <style name="Theme.Fahis.System" parent="@style/Theme.Fahis.Light" />

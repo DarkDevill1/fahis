@@ -54,4 +54,10 @@
     <string name="usb_none">لا توجد وصلة USB موصولة.</string>
     <string name="usb_permission">أندرويد يسأل عن السماح بالوصلة.</string>
     <string name="gauge_coolant">التبريد</string>
+    <string name="clear_codes">امسح الأكواد</string>
+    <string name="clear_title">هل تمسح الأكواد؟</string>
+    <string name="clear_body">المسح يطفي ضوء التحذير ويمحو بيانات لحظة التسجيل والفحوصات. هو يخفي المشكلة ولا يصلحها. لو العطل ما زال موجودا سيعود الضوء، عادة خلال عدة مشاوير.</string>
+    <string name="clear_confirm">امسحها</string>
+    <string name="clear_cancel">اتركها</string>
+    <string name="clear_done">الوحدة أكدت المسح. الفحوصات ستحتاج دورة سير.</string>
 </resources>

@@ -42,7 +42,7 @@ public class Gauge extends View {
         fill.setStyle(Paint.Style.STROKE);
         fill.setStrokeCap(Paint.Cap.ROUND);
         track.setColor(0x22000000);
-        valuePaint.setColor(0xFF12151C);
+        valuePaint.setColor(themeColour(android.R.attr.textColorPrimary, 0xFF12151C));
         valuePaint.setTextAlign(Paint.Align.CENTER);
         valuePaint.setFakeBoldText(true);
         unitPaint.setColor(0xFF5A6272);
@@ -96,6 +96,20 @@ public class Gauge extends View {
         canvas.drawText(text, width / 2f, centreY, valuePaint);
         canvas.drawText(unit, width / 2f, centreY + dp(14f), unitPaint);
         canvas.drawText(label, width / 2f, box.bottom + dp(13f), labelPaint);
+    }
+
+    /** Follow the theme, so the dials are readable in the dark as well as the light. */
+    private int themeColour(int attribute, int fallback) {
+        android.util.TypedValue value = new android.util.TypedValue();
+        if (getContext().getTheme().resolveAttribute(attribute, value, true)) {
+            if (value.resourceId != 0) {
+                return getContext().getColor(value.resourceId);
+            }
+            if (value.data != 0) {
+                return value.data;
+            }
+        }
+        return fallback;
     }
 
     private float dp(float value) {

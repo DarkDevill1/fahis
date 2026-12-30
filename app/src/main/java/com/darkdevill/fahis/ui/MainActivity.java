@@ -124,6 +124,7 @@ public class MainActivity extends Activity {
         connectButton.setOnClickListener(view -> chooseAdapter());
         findViewById(R.id.share_button).setOnClickListener(view -> shareReport());
         findViewById(R.id.usb_button).setOnClickListener(view -> connectUsb());
+        findViewById(R.id.clear_button).setOnClickListener(view -> confirmClear());
         findViewById(R.id.history_button).setOnClickListener(view ->
                 startActivity(new Intent(this, HistoryActivity.class)));
         findViewById(R.id.record_button).setOnClickListener(view -> toggleRecording());
@@ -335,6 +336,7 @@ public class MainActivity extends Activity {
         connectButton.setOnClickListener(view -> chooseAdapter());
         findViewById(R.id.share_button).setOnClickListener(view -> shareReport());
         findViewById(R.id.usb_button).setOnClickListener(view -> connectUsb());
+        findViewById(R.id.clear_button).setOnClickListener(view -> confirmClear());
         findViewById(R.id.history_button).setOnClickListener(view ->
                 startActivity(new Intent(this, HistoryActivity.class)));
         findViewById(R.id.record_button).setOnClickListener(view -> toggleRecording());
@@ -344,6 +346,7 @@ public class MainActivity extends Activity {
         valueMil.setText("-");
         valueCodes.setText("-");
         codesContainer.removeAllViews();
+        findViewById(R.id.clear_button).setVisibility(View.GONE);
         liveContainer.removeAllViews();
         chartRpm.reset();
         chartSpeed.reset();
@@ -384,6 +387,7 @@ public class MainActivity extends Activity {
         lastSession = new Session(System.currentTimeMillis(), info.identity, info.protocolName(), vin,
                 readiness.milOn, readiness.incomplete, codes, lastLive);
         findViewById(R.id.share_button).setVisibility(View.VISIBLE);
+        findViewById(R.id.clear_button).setVisibility(codes.isEmpty() ? View.GONE : View.VISIBLE);
 
         try {
             new HistoryStore(this).save(lastSession);
@@ -497,6 +501,52 @@ public class MainActivity extends Activity {
             row.addView(reading);
             liveContainer.addView(row);
         }
+    }
+
+    /**
+     * Clearing codes hides a problem instead of fixing it, so it asks first and
+     * says what it hides in plain words rather than a generic confirmation.
+     */
+    private void confirmClear() {
+        if (obd == null) {
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.clear_title)
+                .setMessage(R.string.clear_body)
+                .setPositiveButton(R.string.clear_confirm, (dialog, which) -> clearCodes())
+                .setNegativeButton(R.string.clear_cancel, null)
+                .show();
+    }
+
+    private void clearCodes() {
+        final Obd2 session = obd;
+        if (session == null) {
+            return;
+        }
+        worker.execute(() -> {
+            try {
+                session.clearCodes();
+                List<TroubleCode> codes = new ArrayList<>();
+                codes.addAll(session.troubleCodes(Obd2.CodeKind.STORED));
+                codes.addAll(session.troubleCodes(Obd2.CodeKind.PENDING));
+                codes.addAll(session.troubleCodes(Obd2.CodeKind.PERMANENT));
+                runOnUi(() -> {
+                    codesContainer.removeAllViews();
+                    codesEmpty.setVisibility(codes.isEmpty() ? View.VISIBLE : View.GONE);
+                    valueCodes.setText(String.valueOf(codes.size()));
+                    valueMil.setText(R.string.mil_off);
+                    valueMil.setTextColor(0xFF2E7D32);
+                    findViewById(R.id.clear_button).setVisibility(View.GONE);
+                    for (TroubleCode code : codes) {
+                        codesContainer.addView(codeRow(code));
+                    }
+                    toast(getString(R.string.clear_done));
+                });
+            } catch (Exception error) {
+                runOnUi(() -> toast(error.getMessage() == null ? error.toString() : error.getMessage()));
+            }
+        });
     }
 
     /** Start or stop keeping the live values, and share them as a CSV when stopped. */

@@ -54,4 +54,10 @@
     <string name="usb_none">No USB adapter plugged in.</string>
     <string name="usb_permission">Android asked whether to allow the USB adapter.</string>
     <string name="gauge_coolant">Coolant</string>
+    <string name="clear_codes">Clear the codes</string>
+    <string name="clear_title">Clear the codes?</string>
+    <string name="clear_body">Clearing turns the warning light off and erases the freeze frame and the readiness monitors. It hides the problem, it does not fix it. If the fault is still there the light will come back, usually within a few drives.</string>
+    <string name="clear_confirm">Clear them</string>
+    <string name="clear_cancel">Keep them</string>
+    <string name="clear_done">The module confirmed the clear. Readiness monitors will need a drive cycle.</string>
 </resources>

@@ -48,6 +48,31 @@ public class ScreenshotTest {
     }
 
     @Test
+    public void mainScreenRendersInDark() throws Exception {
+        com.darkdevill.fahis.ui.LocaleHelper.setTheme(org.robolectric.RuntimeEnvironment.getApplication(), "dark");
+        com.darkdevill.fahis.ui.LocaleHelper.setLanguage(org.robolectric.RuntimeEnvironment.getApplication(), "en");
+        MainActivity fresh = Robolectric.buildActivity(MainActivity.class).setup().get();
+        Method render = MainActivity.class.getDeclaredMethod("renderVehicle", Elm327.AdapterInfo.class, String.class, Obd2.Readiness.class, List.class);
+        render.setAccessible(true);
+        List<TroubleCode> codes = new ArrayList<>();
+        codes.add(Dtc.describe("P0301"));
+        codes.add(Dtc.describe("P0171"));
+        render.invoke(fresh, adapterInfo(), "1HGBH41JXMN109186", readiness(), codes);
+        Method live = MainActivity.class.getDeclaredMethod("renderLive", Map.class);
+        live.setAccessible(true);
+        for (int index = 0; index < 40; index++) {
+            Map<String, Double> sample = new LinkedHashMap<>();
+            sample.put("rpm", 800 + Math.abs(Math.sin(index / 4.0)) * 2400);
+            sample.put("speed", 20 + index * 1.4);
+            sample.put("coolant", 82.0);
+            sample.put("voltage", 13.9);
+            live.invoke(fresh, sample);
+        }
+        shoot(fresh, "main-dark.png");
+        com.darkdevill.fahis.ui.LocaleHelper.setTheme(org.robolectric.RuntimeEnvironment.getApplication(), "system");
+    }
+
+    @Test
     public void codeScreenRenders() throws Exception {
         android.content.Intent intent = new android.content.Intent(
                 org.robolectric.RuntimeEnvironment.getApplication(), com.darkdevill.fahis.ui.CodeActivity.class);
