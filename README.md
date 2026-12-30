@@ -20,9 +20,13 @@ These are rendered from the app's real layouts by the test suite, not mocked up.
 | ![main screen, English](docs/main-en.png) | ![main screen, Arabic](docs/main-ar.png) |
 | ![code detail, English](docs/code-en.png) | ![code detail, Arabic](docs/code-ar.png) |
 
-| History, per vehicle | The report, page one |
+| History, per vehicle | History, Arabic |
 | --- | --- |
-| ![history](docs/history-en.png) | ![report](docs/report-page-1.png) |
+| ![history](docs/history-en.png) | ![history, Arabic](docs/history-ar.png) |
+
+| The report, page one | The report, page two |
+| --- | --- |
+| ![report](docs/report-page-1.png) | ![report, page two](docs/report-page-2.png) |
 
 ## Install
 
@@ -85,11 +89,11 @@ git.
 
     gradle test
 
-39 tests: the adapter protocol and its reply shapes, VIN assembly from a
+44 tests: the adapter protocol and its reply shapes, VIN assembly from a
 multi-frame answer, the three code categories, the readiness bits, the live PID
 scaling, the clear confirmation, the bilingual explanations, the video links, the
-history file including a half-written line, and the reports. Six of them render
-the screens and the report page off-device and write the PNGs in `docs/`.
+history file including a half-written line, and the reports. Seven of them render
+the screens and the report pages off-device and write the PNGs in `docs/`.
 
 ## What is not verified, and what is not there
 

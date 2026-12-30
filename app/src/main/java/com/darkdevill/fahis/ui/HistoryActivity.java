@@ -68,8 +68,8 @@ public class HistoryActivity extends Activity {
         block.addView(vin);
 
         TextView meta = new TextView(this);
-        meta.setText(format.format(new Date(vehicle.lastSeen)) + "   " + vehicle.reads + " "
-                + getString(R.string.history_reads));
+        String reads = getResources().getQuantityString(R.plurals.history_reads, vehicle.reads, vehicle.reads);
+        meta.setText(format.format(new Date(vehicle.lastSeen)) + "   " + reads);
         meta.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         meta.setTextColor(0xFF5A6272);
         block.addView(meta);

@@ -43,6 +43,5 @@
     <string name="share_chooser">Send the report</string>
     <string name="history_title">السجل</string>
     <string name="history_empty">لا توجد قراءات بعد. اتصل بالوصلة أو افتح السيارة التجريبية وستحفظ القراءة هنا تلقائيا.</string>
-    <string name="history_reads">قراءات</string>
     <string name="history_button">السجل</string>
 </resources>

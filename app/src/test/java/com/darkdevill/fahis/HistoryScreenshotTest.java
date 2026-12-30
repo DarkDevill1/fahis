@@ -36,8 +36,11 @@ public class HistoryScreenshotTest {
     public void historyRenders() throws Exception {
         HistoryStore store = new HistoryStore(org.robolectric.RuntimeEnvironment.getApplication());
         store.clear();
-        store.save(session("1HGBH41JXMN109186", 1000L, "P0301", "P0171"));
-        store.save(session("WBA3A5C51DF123456", 2000L, "P0420"));
+        // Real timestamps, so the render shows what a person will actually see.
+        long now = System.currentTimeMillis();
+        store.save(session("1HGBH41JXMN109186", now - 3600_000L, "P0301", "P0171"));
+        store.save(session("1HGBH41JXMN109186", now - 90_000L, "P0301"));
+        store.save(session("WBA3A5C51DF123456", now - 26 * 3600_000L, "P0420"));
 
         Activity activity = Robolectric.buildActivity(HistoryActivity.class).setup().get();
         View root = activity.getWindow().getDecorView();
@@ -53,6 +56,39 @@ public class HistoryScreenshotTest {
         File directory = new File("build/screenshots");
         directory.mkdirs();
         File file = new File(directory, "history-en.png");
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+        }
+        assertTrue(file.length() > 1000);
+    }
+
+    @Test
+    public void historyRendersInArabic() throws Exception {
+        com.darkdevill.fahis.ui.LocaleHelper.setLanguage(org.robolectric.RuntimeEnvironment.getApplication(), "ar");
+        HistoryStore store = new HistoryStore(org.robolectric.RuntimeEnvironment.getApplication());
+        store.clear();
+        long now = System.currentTimeMillis();
+        store.save(session("1HGBH41JXMN109186", now - 60_000L, "P0301", "P0171"));
+        store.save(session("WBA3A5C51DF123456", now - 48 * 3600_000L, "P0420"));
+
+        Activity activity = Robolectric.buildActivity(HistoryActivity.class).setup().get();
+        shoot(activity, "history-ar.png");
+    }
+
+    private void shoot(Activity activity, String name) throws Exception {
+        View root = activity.getWindow().getDecorView();
+        int width = 1080;
+        int height = 1500;
+        root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, width, height);
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        canvas.drawColor(0xFFFFFFFF);
+        root.draw(canvas);
+        File directory = new File("build/screenshots");
+        directory.mkdirs();
+        File file = new File(directory, name);
         try (FileOutputStream out = new FileOutputStream(file)) {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
         }

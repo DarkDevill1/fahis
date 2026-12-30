@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="history_reads">
+        <item quantity="one">قراءة واحدة</item>
+        <item quantity="two">قراءتان</item>
+        <item quantity="few">%d قراءات</item>
+        <item quantity="many">%d قراءة</item>
+        <item quantity="other">%d قراءة</item>
+    </plurals>
+</resources>

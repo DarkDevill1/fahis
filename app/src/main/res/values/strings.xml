@@ -43,6 +43,5 @@
     <string name="share_chooser">Send the report</string>
     <string name="history_title">History</string>
     <string name="history_empty">No reads yet. Connect an adapter or open the demo car and a read is saved here automatically.</string>
-    <string name="history_reads">reads</string>
     <string name="history_button">History</string>
 </resources>
