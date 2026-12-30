@@ -177,6 +177,18 @@
 
             <TextView style="@style/SectionTitle" android:text="@string/live_title" />
 
+            <com.darkdevill.fahis.ui.LiveChart
+                android:id="@+id/chart_rpm"
+                android:layout_width="match_parent"
+                android:layout_height="86dp"
+                android:layout_marginTop="10dp" />
+
+            <com.darkdevill.fahis.ui.LiveChart
+                android:id="@+id/chart_speed"
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:layout_marginTop="4dp" />
+
             <LinearLayout
                 android:id="@+id/live_container"
                 android:layout_width="match_parent"

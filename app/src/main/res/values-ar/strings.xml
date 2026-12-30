@@ -44,4 +44,6 @@
     <string name="history_title">السجل</string>
     <string name="history_empty">لا توجد قراءات بعد. اتصل بالوصلة أو افتح السيارة التجريبية وستحفظ القراءة هنا تلقائيا.</string>
     <string name="history_button">السجل</string>
+    <string name="chart_rpm">سرعة المحرك</string>
+    <string name="chart_speed">سرعة السيارة</string>
 </resources>

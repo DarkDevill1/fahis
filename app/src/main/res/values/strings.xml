@@ -44,4 +44,6 @@
     <string name="history_title">History</string>
     <string name="history_empty">No reads yet. Connect an adapter or open the demo car and a read is saved here automatically.</string>
     <string name="history_button">History</string>
+    <string name="chart_rpm">Engine speed</string>
+    <string name="chart_speed">Vehicle speed</string>
 </resources>

@@ -86,13 +86,16 @@ public class ScreenshotTest {
 
         Method live = MainActivity.class.getDeclaredMethod("renderLive", Map.class);
         live.setAccessible(true);
-        Map<String, Double> values = new LinkedHashMap<>();
-        values.put("rpm", 1726.0);
-        values.put("speed", 50.0);
-        values.put("coolant", 50.0);
-        values.put("voltage", 12.3);
-        values.put("throttle", 25.1);
-        live.invoke(fresh, values);
+        // A short run of real-shaped samples, so the charts have something to show.
+        for (int index = 0; index < 40; index++) {
+            Map<String, Double> sample = new LinkedHashMap<>();
+            sample.put("rpm", 800 + Math.abs(Math.sin(index / 4.0)) * 2400);
+            sample.put("speed", 20 + index * 1.4);
+            sample.put("coolant", 82.0);
+            sample.put("voltage", 13.9);
+            sample.put("throttle", 18.0 + Math.abs(Math.cos(index / 3.0)) * 30);
+            live.invoke(fresh, sample);
+        }
 
         shoot(fresh, name);
     }
@@ -115,7 +118,8 @@ public class ScreenshotTest {
     private void shoot(Activity activity, String name) throws Exception {
         View root = activity.getWindow().getDecorView();
         int width = 1080;
-        int height = 2000;
+        // Tall enough to draw the whole scroll view, charts included.
+        int height = 4200;
         root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
         root.layout(0, 0, width, height);

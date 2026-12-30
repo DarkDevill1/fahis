@@ -70,6 +70,8 @@ public class MainActivity extends Activity {
     private TextView codesEmpty;
     private LinearLayout codesContainer;
     private LinearLayout liveContainer;
+    private LiveChart chartRpm;
+    private LiveChart chartSpeed;
     private Button connectButton;
     private Session lastSession;
     private Map<String, Double> lastLive = new LinkedHashMap<>();
@@ -93,6 +95,10 @@ public class MainActivity extends Activity {
         codesEmpty = findViewById(R.id.codes_empty);
         codesContainer = findViewById(R.id.codes_container);
         liveContainer = findViewById(R.id.live_container);
+        chartRpm = findViewById(R.id.chart_rpm);
+        chartSpeed = findViewById(R.id.chart_speed);
+        chartRpm.configure(getString(R.string.chart_rpm), "rpm", 0xFF2F6BFF);
+        chartSpeed.configure(getString(R.string.chart_speed), "km/h", 0xFF2E7D32);
         connectButton = findViewById(R.id.connect_button);
 
         connectButton.setOnClickListener(view -> chooseAdapter());
@@ -241,6 +247,8 @@ public class MainActivity extends Activity {
         valueCodes.setText("-");
         codesContainer.removeAllViews();
         liveContainer.removeAllViews();
+        chartRpm.reset();
+        chartSpeed.reset();
         codesEmpty.setVisibility(View.GONE);
     }
 
@@ -348,6 +356,12 @@ public class MainActivity extends Activity {
 
     private void renderLive(Map<String, Double> values) {
         lastLive = new LinkedHashMap<>(values);
+        if (values.containsKey("rpm")) {
+            chartRpm.push(values.get("rpm").floatValue());
+        }
+        if (values.containsKey("speed")) {
+            chartSpeed.push(values.get("speed").floatValue());
+        }
         liveContainer.removeAllViews();
         String[] order = {"rpm", "speed", "coolant", "voltage", "throttle"};
         String[] units = {"rpm", "km/h", "C", "V", "%"};

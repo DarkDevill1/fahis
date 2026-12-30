@@ -52,6 +52,8 @@ The app needs Android 7.0 or newer.
 - Stored, pending and permanent trouble codes
 - Live values: engine speed, vehicle speed, coolant temperature, module voltage,
   throttle position, and more in the PID table
+- Two live charts, engine speed and vehicle speed, that keep the last few hundred
+  samples so you can see whether a value is climbing or settling
 
 ## What a code gives you
 
