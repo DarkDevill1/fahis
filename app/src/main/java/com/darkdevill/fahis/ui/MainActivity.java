@@ -2,9 +2,16 @@ package com.darkdevill.fahis.ui;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.PendingIntent;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothSocket;
+import android.hardware.usb.UsbConstants;
+import android.hardware.usb.UsbDevice;
+import android.hardware.usb.UsbDeviceConnection;
+import android.hardware.usb.UsbEndpoint;
+import android.hardware.usb.UsbInterface;
+import android.hardware.usb.UsbManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -33,6 +40,8 @@ import com.darkdevill.fahis.store.HistoryStore;
 import com.darkdevill.fahis.report.Session;
 import com.darkdevill.fahis.report.TextReport;
 import com.darkdevill.fahis.transport.BluetoothTransport;
+import com.darkdevill.fahis.transport.UsbChip;
+import com.darkdevill.fahis.transport.UsbSerialTransport;
 import com.darkdevill.fahis.transport.DemoTransport;
 
 import java.io.File;
@@ -105,6 +114,7 @@ public class MainActivity extends Activity {
 
         connectButton.setOnClickListener(view -> chooseAdapter());
         findViewById(R.id.share_button).setOnClickListener(view -> shareReport());
+        findViewById(R.id.usb_button).setOnClickListener(view -> connectUsb());
         findViewById(R.id.history_button).setOnClickListener(view ->
                 startActivity(new Intent(this, HistoryActivity.class)));
         findViewById(R.id.record_button).setOnClickListener(view -> toggleRecording());
@@ -195,6 +205,80 @@ public class MainActivity extends Activity {
         });
     }
 
+    /** USB adapters: standard CDC-ACM only, and say so when it is a chip we cannot drive. */
+    private void connectUsb() {
+        UsbManager manager = (UsbManager) getSystemService(Context.USB_SERVICE);
+        if (manager == null) {
+            toast(getString(R.string.usb_none));
+            return;
+        }
+        java.util.HashMap<String, UsbDevice> devices = manager.getDeviceList();
+        if (devices.isEmpty()) {
+            toast(getString(R.string.usb_none));
+            return;
+        }
+        for (UsbDevice device : devices.values()) {
+            UsbChip.Kind kind = UsbChip.identify(device.getVendorId(), device.getProductId());
+            UsbInterface dataInterface = null;
+            UsbEndpoint in = null;
+            UsbEndpoint out = null;
+            for (int index = 0; index < device.getInterfaceCount(); index++) {
+                UsbInterface candidate = device.getInterface(index);
+                if (candidate.getInterfaceClass() == 10 || candidate.getInterfaceClass() == 2) {
+                    for (int endpointIndex = 0; endpointIndex < candidate.getEndpointCount(); endpointIndex++) {
+                        UsbEndpoint endpoint = candidate.getEndpoint(endpointIndex);
+                        if (endpoint.getType() != UsbConstants.USB_ENDPOINT_XFER_BULK) {
+                            continue;
+                        }
+                        if (endpoint.getDirection() == UsbConstants.USB_DIR_IN) {
+                            in = endpoint;
+                        } else {
+                            out = endpoint;
+                        }
+                    }
+                    if (in != null && out != null) {
+                        dataInterface = candidate;
+                        break;
+                    }
+                }
+            }
+            if (dataInterface == null || in == null || out == null) {
+                continue;
+            }
+            if (!UsbChip.isSupported(kind, dataInterface.getInterfaceClass())) {
+                toast(getString(R.string.usb_unsupported, kind.description));
+                return;
+            }
+            if (!manager.hasPermission(device)) {
+                toast(getString(R.string.usb_permission));
+                manager.requestPermission(device, PendingIntent.getBroadcast(this, 0,
+                        new Intent("com.darkdevill.fahis.USB_PERMISSION"),
+                        PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+                return;
+            }
+            openUsb(manager, device, dataInterface, in, out);
+            return;
+        }
+        toast(getString(R.string.usb_none));
+    }
+
+    private void openUsb(UsbManager manager, UsbDevice device, UsbInterface dataInterface,
+                         UsbEndpoint in, UsbEndpoint out) {
+        UsbDeviceConnection connection = manager.openDevice(device);
+        if (connection == null) {
+            toast(getString(R.string.usb_none));
+            return;
+        }
+        try {
+            UsbSerialTransport usb = new UsbSerialTransport(connection, dataInterface, in, out, 38400);
+            stopSession();
+            startSession(usb, "USB " + device.getDeviceName());
+        } catch (Exception error) {
+            connection.close();
+            toast(error.getMessage() == null ? error.toString() : error.getMessage());
+        }
+    }
+
     private void startSession(Transport newTransport, String label) {
         this.transport = newTransport;
         valueAdapter.setText(label);
@@ -241,6 +325,7 @@ public class MainActivity extends Activity {
         connectButton.setText(R.string.connect);
         connectButton.setOnClickListener(view -> chooseAdapter());
         findViewById(R.id.share_button).setOnClickListener(view -> shareReport());
+        findViewById(R.id.usb_button).setOnClickListener(view -> connectUsb());
         findViewById(R.id.history_button).setOnClickListener(view ->
                 startActivity(new Intent(this, HistoryActivity.class)));
         findViewById(R.id.record_button).setOnClickListener(view -> toggleRecording());

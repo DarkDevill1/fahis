@@ -30,7 +30,7 @@ These are rendered from the app's real layouts by the test suite, not mocked up.
 
 ## Install
 
-Download `fahis-0.1.3.apk` from the latest release and open it on the phone.
+Download `fahis-0.1.4.apk` from the latest release and open it on the phone.
 Android will ask you to allow installing from this source; that is normal for an
 app that is not on the Play Store.
 
@@ -40,7 +40,7 @@ The app needs Android 7.0 or newer.
 
 1. Pair the ELM327 in the phone's Bluetooth settings first. The app picks from
    the paired devices; it does not scan or pair for you.
-2. Open Fahis and press Connect adapter.
+2. Open Fahis and press Connect adapter, or Connect USB adapter if it is a cable.
 3. With no adapter in hand, press Open the demo car: it fills the screen from a
    recorded session so you can see what the app does.
 
@@ -94,7 +94,7 @@ git.
 
     gradle test
 
-47 tests: the adapter protocol and its reply shapes, VIN assembly from a
+49 tests: the adapter protocol and its reply shapes, VIN assembly from a
 multi-frame answer, the three code categories, the readiness bits, the live PID
 scaling, the clear confirmation, the bilingual explanations and their coverage of the whole
 decode table, the video links, the history file including a half-written line, and
@@ -109,7 +109,10 @@ emulator. So:
 - The Bluetooth Classic SPP transport has never talked to a real adapter. It is
   written to the documented protocol and its parsing is covered by the tests
   against an emulator, but the first real connection will be the first real test.
-- USB serial adapters are not supported yet.
+- USB serial works for standard CDC-ACM adapters only. The cheap CH340, CP2102,
+  FTDI and PL2303 chips are detected and named, and the app tells you which one it
+  found instead of opening it and reading nothing, because each of those needs its
+  own initialisation sequence and there is no device here to test it against.
 - Nothing has been run on a phone. The screens are verified as rendered images,
   not as a running app.
 - The PDF is generated with Android's own PdfDocument. The layout is verified as
