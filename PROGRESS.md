@@ -1,8 +1,12 @@
 # OBD2 Android app - work state
 
-SHIPPED as v0.1.0 on https://github.com/DarkDevill1/fahis
-Release: https://github.com/DarkDevill1/fahis/releases/tag/v0.1.0
-Asset: fahis-0.1.0.apk (signed, v2 scheme, 1.5 MB, package com.darkdevill.fahis)
+SHIPPED as v0.1.4 on https://github.com/DarkDevill1/fahis
+Latest: https://github.com/DarkDevill1/fahis/releases/tag/v0.1.4
+Asset: fahis-0.1.4.apk (signed, v2 scheme, 1.6 MB, package com.darkdevill.fahis)
+
+Releases so far: 0.1.0 first build, 0.1.1 charts + plurals + history timestamps,
+0.1.2 all 29 codes explained, 0.1.3 record a run to CSV, 0.1.4 USB serial (CDC-ACM
+only; CH340/CP2102/FTDI/PL2303 are named and refused).
 
 Signing key: /workspace/keys/fahis.jks, password in /workspace/keys/fahis-signing.txt.
 It is NOT in the repository. Android will only install an update over the app if
@@ -66,7 +70,9 @@ See /workspace/toolchain/README.txt. A debug APK builds in about a minute.
    to the system share sheet through a FileProvider.
 3. History per vehicle, stored on the device, keyed by VIN.
 4. Live chart with recording (the gauges exist, the chart does not).
-5. USB serial (CDC/FTDI/CH340 via UsbManager).
+5. DONE for CDC-ACM (transport/UsbSerialTransport.java, transport/UsbChip.java).
+   The vendor chips still need their own setup sequences and a device to test on.
+6. Gauges: the live values are numbers and line charts; round dials are not built.
 6. Signed release APK: keytool keystore + apksigner, README with real screenshots
    (from the app running on an emulator or a device - neither exists here, so
    screenshots will have to come from a rendered layout or the user's phone).
