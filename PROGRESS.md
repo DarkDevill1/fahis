@@ -1,5 +1,15 @@
 # OBD2 Android app - work state
 
+SHIPPED as v0.1.0 on https://github.com/DarkDevill1/fahis
+Release: https://github.com/DarkDevill1/fahis/releases/tag/v0.1.0
+Asset: fahis-0.1.0.apk (signed, v2 scheme, 1.5 MB, package com.darkdevill.fahis)
+
+Signing key: /workspace/keys/fahis.jks, password in /workspace/keys/fahis-signing.txt.
+It is NOT in the repository. Android will only install an update over the app if
+it is signed with this same key, so that file must survive.
+
+# OBD2 Android app - work state
+
 Built for the user's spec: bilingual Arabic/English car diagnostic app for a cheap
 ELM327 adapter (Bluetooth Classic SPP and USB serial), stored/pending/permanent
 codes with full bilingual explanations, freeze frame, readiness monitors, VIN,
