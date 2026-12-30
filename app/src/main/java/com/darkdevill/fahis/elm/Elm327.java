@@ -60,12 +60,16 @@ public final class Elm327 {
 
     public AdapterInfo initialise() throws ElmException {
         try {
-            transport.write("ATZ");
             String identity = "";
-            for (int attempt = 0; attempt < 3 && identity.isEmpty(); attempt++) {
-                String reply = cleanReply(transport.read(), null);
-                if (!reply.trim().isEmpty()) {
-                    identity = reply.split("\n")[0].trim();
+            // Clones vary: some answer ATZ immediately, some reboot and answer
+            // nothing the first time, a few need to be woken with a bare return.
+            for (int attempt = 0; attempt < 2 && identity.isEmpty(); attempt++) {
+                transport.write("ATZ");
+                for (int read = 0; read < 3 && identity.isEmpty(); read++) {
+                    String reply = cleanReply(transport.read(), null);
+                    if (!reply.trim().isEmpty()) {
+                        identity = reply.split("\n")[0].trim();
+                    }
                 }
             }
             for (String command : new String[] {"ATE0", "ATL0", "ATS0", "ATH0", "ATSP0"}) {

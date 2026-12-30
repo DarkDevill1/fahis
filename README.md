@@ -33,7 +33,7 @@ These are rendered from the app's real layouts by the test suite, not mocked up.
 
 ## Install
 
-Download `fahis-0.1.6.apk` from the latest release and open it on the phone.
+Download `fahis-0.1.7.apk` from the latest release and open it on the phone.
 Android will ask you to allow installing from this source; that is normal for an
 app that is not on the Play Store.
 
@@ -100,7 +100,7 @@ git.
 
     gradle test
 
-49 tests: the adapter protocol and its reply shapes, VIN assembly from a
+53 tests: the adapter protocol and its reply shapes, VIN assembly from a
 multi-frame answer, the three code categories, the readiness bits, the live PID
 scaling, the clear confirmation, the bilingual explanations and their coverage of the whole
 decode table, the video links, the history file including a half-written line, and
@@ -112,6 +112,9 @@ the screens and the report pages off-device and write the PNGs in `docs/`.
 This app was built on a machine with no Bluetooth radio, no Android phone and no
 emulator. So:
 
+- If a connection fails, the app shows the conversation it had with the adapter,
+  command by command, instead of a one-line error. That is deliberate: it is the
+  only way a failure on a clone adapter can be diagnosed from a distance.
 - The Bluetooth Classic SPP transport has never talked to a real adapter. It is
   written to the documented protocol and its parsing is covered by the tests
   against an emulator, but the first real connection will be the first real test.

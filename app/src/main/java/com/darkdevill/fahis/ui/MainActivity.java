@@ -30,6 +30,7 @@ import android.widget.Toast;
 
 import com.darkdevill.fahis.R;
 import com.darkdevill.fahis.elm.Elm327;
+import com.darkdevill.fahis.elm.LoggingTransport;
 import com.darkdevill.fahis.elm.Transport;
 import com.darkdevill.fahis.obd.Obd2;
 import com.darkdevill.fahis.obd.Pid;
@@ -69,6 +70,7 @@ public class MainActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
 
     private Transport transport;
+    private LoggingTransport log;
     private Obd2 obd;
     private volatile boolean liveRunning;
 
@@ -207,12 +209,36 @@ public class MainActivity extends Activity {
                 BluetoothTransport bluetooth = new BluetoothTransport(socket);
                 runOnUi(() -> startSession(bluetooth, device.getName() + " (" + device.getAddress() + ")"));
             } catch (Exception error) {
-                runOnUi(() -> {
-                    valueAdapter.setText(getString(R.string.not_connected));
-                    toast(error.getMessage() == null ? error.toString() : error.getMessage());
-                });
+                String message = error.getMessage() == null ? error.toString() : error.getMessage();
+                runOnUi(() -> showConnectionFailure(message));
             }
         });
+    }
+
+    /**
+     * A failed connection is worth more than a toast: show what the adapter said,
+     * so the next attempt has something to go on.
+     */
+    private void showConnectionFailure(String message) {
+        valueAdapter.setText(getString(R.string.not_connected));
+        connectButton.setText(R.string.connect);
+        String transcript = log == null ? "" : log.transcript();
+        if (transcript.trim().isEmpty()) {
+            toast(message);
+            return;
+        }
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        android.widget.TextView text = new android.widget.TextView(this);
+        text.setText(message + "\n\n" + transcript);
+        text.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11f);
+        text.setTypeface(android.graphics.Typeface.MONOSPACE);
+        text.setPadding(24, 24, 24, 24);
+        scroll.addView(text);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.connect)
+                .setView(scroll)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     /** USB adapters: standard CDC-ACM only, and say so when it is a chip we cannot drive. */
@@ -290,7 +316,8 @@ public class MainActivity extends Activity {
     }
 
     private void startSession(Transport newTransport, String label) {
-        this.transport = newTransport;
+        this.log = new LoggingTransport(newTransport);
+        this.transport = log;
         valueAdapter.setText(label);
         connectButton.setText(R.string.disconnect);
         connectButton.setOnClickListener(view -> stopSession());
@@ -317,10 +344,8 @@ public class MainActivity extends Activity {
                     startLive(session);
                 });
             } catch (Exception error) {
-                runOnUi(() -> {
-                    valueAdapter.setText(getString(R.string.not_connected));
-                    toast(error.getMessage() == null ? error.toString() : error.getMessage());
-                });
+                String message = error.getMessage() == null ? error.toString() : error.getMessage();
+                runOnUi(() -> showConnectionFailure(message));
             }
         });
     }
@@ -334,12 +359,6 @@ public class MainActivity extends Activity {
         obd = null;
         connectButton.setText(R.string.connect);
         connectButton.setOnClickListener(view -> chooseAdapter());
-        findViewById(R.id.share_button).setOnClickListener(view -> shareReport());
-        findViewById(R.id.usb_button).setOnClickListener(view -> connectUsb());
-        findViewById(R.id.clear_button).setOnClickListener(view -> confirmClear());
-        findViewById(R.id.history_button).setOnClickListener(view ->
-                startActivity(new Intent(this, HistoryActivity.class)));
-        findViewById(R.id.record_button).setOnClickListener(view -> toggleRecording());
         valueAdapter.setText(R.string.not_connected);
         valueProtocol.setText("-");
         valueVin.setText("-");
