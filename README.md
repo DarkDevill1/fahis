@@ -30,7 +30,7 @@ These are rendered from the app's real layouts by the test suite, not mocked up.
 
 ## Install
 
-Download `fahis-0.1.2.apk` from the latest release and open it on the phone.
+Download `fahis-0.1.3.apk` from the latest release and open it on the phone.
 Android will ask you to allow installing from this source; that is normal for an
 app that is not on the Play Store.
 
@@ -76,7 +76,8 @@ rather than inventing detail.
 
 The Share report button writes a PDF and a text version to the app's cache and
 opens the system share sheet, so a report goes to a mechanic over WhatsApp with
-the Arabic intact. Every read is saved on the phone, grouped by VIN, and the
+the Arabic intact. Record this run keeps the live values while you drive and
+shares them as a CSV when you stop. Every read is saved on the phone, grouped by VIN, and the
 History screen shows each car with its last codes.
 
 ## Build it yourself
@@ -93,7 +94,7 @@ git.
 
     gradle test
 
-45 tests: the adapter protocol and its reply shapes, VIN assembly from a
+47 tests: the adapter protocol and its reply shapes, VIN assembly from a
 multi-frame answer, the three code categories, the readiness bits, the live PID
 scaling, the clear confirmation, the bilingual explanations and their coverage of the whole
 decode table, the video links, the history file including a half-written line, and

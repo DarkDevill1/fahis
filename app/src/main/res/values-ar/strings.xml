@@ -46,4 +46,7 @@
     <string name="history_button">السجل</string>
     <string name="chart_rpm">سرعة المحرك</string>
     <string name="chart_speed">سرعة السيارة</string>
+    <string name="record_start">سجل هذه القراءات</string>
+    <string name="record_stop">أوقف وشارك التسجيل</string>
+    <string name="record_saved">تم حفظ التسجيل</string>
 </resources>

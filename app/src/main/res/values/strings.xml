@@ -46,4 +46,7 @@
     <string name="history_button">History</string>
     <string name="chart_rpm">Engine speed</string>
     <string name="chart_speed">Vehicle speed</string>
+    <string name="record_start">Record this run</string>
+    <string name="record_stop">Stop and share the recording</string>
+    <string name="record_saved">Recording saved</string>
 </resources>

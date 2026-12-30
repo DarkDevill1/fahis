@@ -27,6 +27,7 @@ import com.darkdevill.fahis.elm.Transport;
 import com.darkdevill.fahis.obd.Obd2;
 import com.darkdevill.fahis.obd.Pid;
 import com.darkdevill.fahis.obd.TroubleCode;
+import com.darkdevill.fahis.report.LiveRecording;
 import com.darkdevill.fahis.report.PdfReport;
 import com.darkdevill.fahis.store.HistoryStore;
 import com.darkdevill.fahis.report.Session;
@@ -74,6 +75,7 @@ public class MainActivity extends Activity {
     private LiveChart chartSpeed;
     private Button connectButton;
     private Session lastSession;
+    private LiveRecording recording;
     private Map<String, Double> lastLive = new LinkedHashMap<>();
 
     @Override
@@ -105,6 +107,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.share_button).setOnClickListener(view -> shareReport());
         findViewById(R.id.history_button).setOnClickListener(view ->
                 startActivity(new Intent(this, HistoryActivity.class)));
+        findViewById(R.id.record_button).setOnClickListener(view -> toggleRecording());
         findViewById(R.id.demo_button).setOnClickListener(view -> openDemo());
 
         findViewById(R.id.language_button).setOnClickListener(view -> {
@@ -240,6 +243,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.share_button).setOnClickListener(view -> shareReport());
         findViewById(R.id.history_button).setOnClickListener(view ->
                 startActivity(new Intent(this, HistoryActivity.class)));
+        findViewById(R.id.record_button).setOnClickListener(view -> toggleRecording());
         valueAdapter.setText(R.string.not_connected);
         valueProtocol.setText("-");
         valueVin.setText("-");
@@ -362,6 +366,9 @@ public class MainActivity extends Activity {
         if (values.containsKey("speed")) {
             chartSpeed.push(values.get("speed").floatValue());
         }
+        if (recording != null) {
+            recording.add(System.currentTimeMillis(), values);
+        }
         liveContainer.removeAllViews();
         String[] order = {"rpm", "speed", "coolant", "voltage", "throttle"};
         String[] units = {"rpm", "km/h", "C", "V", "%"};
@@ -386,6 +393,46 @@ public class MainActivity extends Activity {
             reading.setTypeface(reading.getTypeface(), android.graphics.Typeface.BOLD);
             row.addView(reading);
             liveContainer.addView(row);
+        }
+    }
+
+    /** Start or stop keeping the live values, and share them as a CSV when stopped. */
+    private void toggleRecording() {
+        Button button = findViewById(R.id.record_button);
+        if (recording == null) {
+            recording = new LiveRecording(System.currentTimeMillis());
+            button.setText(R.string.record_stop);
+            toast(getString(R.string.record_start));
+            return;
+        }
+        LiveRecording finished = recording;
+        recording = null;
+        button.setText(R.string.record_start);
+        if (finished.isEmpty()) {
+            toast(getString(R.string.record_saved));
+            return;
+        }
+        try {
+            File directory = new File(getCacheDir(), "reports");
+            if (!directory.exists() && !directory.mkdirs()) {
+                throw new java.io.IOException("could not create the report folder");
+            }
+            String stamp = new java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.ROOT)
+                    .format(new java.util.Date(System.currentTimeMillis()));
+            File csv = new File(directory, "fahis-live-" + stamp + ".csv");
+            try (FileOutputStream out = new FileOutputStream(csv)) {
+                out.write(finished.toCsv().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+            android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(this,
+                    getPackageName() + ".files", csv);
+            Intent share = new Intent(Intent.ACTION_SEND);
+            share.setType("text/csv");
+            share.putExtra(Intent.EXTRA_STREAM, uri);
+            share.putExtra(Intent.EXTRA_SUBJECT, "Fahis live recording " + stamp);
+            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(share, getString(R.string.record_saved)));
+        } catch (Exception error) {
+            toast(error.getMessage() == null ? error.toString() : error.getMessage());
         }
     }
 
