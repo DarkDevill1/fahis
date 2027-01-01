@@ -118,6 +118,15 @@
                 android:textSize="15sp" />
 
             <Button
+                android:id="@+id/selftest_button"
+                style="@android:style/Widget.Material.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/self_test"
+                android:textAllCaps="false"
+                android:textSize="15sp" />
+
+            <Button
                 android:id="@+id/share_button"
                 style="@style/PrimaryButton"
                 android:backgroundTint="#1F2A44"

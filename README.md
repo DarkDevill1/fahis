@@ -27,13 +27,13 @@ These are rendered from the app's real layouts by the test suite, not mocked up.
 | --- | --- |
 | ![code detail, Arabic](docs/code-ar.png) | ![history](docs/history-en.png) |
 
-| History in Arabic | The report, page one |
+| History in Arabic | The adapter check |
 | --- | --- |
-| ![history, Arabic](docs/history-ar.png) | ![report](docs/report-page-1.png) |
+| ![history, Arabic](docs/history-ar.png) | ![adapter check](docs/selftest-en.png) |
 
 ## Install
 
-Download `fahis-0.1.7.apk` from the latest release and open it on the phone.
+Download `fahis-0.1.8.apk` from the latest release and open it on the phone.
 Android will ask you to allow installing from this source; that is normal for an
 app that is not on the Play Store.
 
@@ -100,7 +100,7 @@ git.
 
     gradle test
 
-53 tests: the adapter protocol and its reply shapes, VIN assembly from a
+58 tests: the adapter protocol and its reply shapes, VIN assembly from a
 multi-frame answer, the three code categories, the readiness bits, the live PID
 scaling, the clear confirmation, the bilingual explanations and their coverage of the whole
 decode table, the video links, the history file including a half-written line, and
@@ -112,6 +112,10 @@ the screens and the report pages off-device and write the PNGs in `docs/`.
 This app was built on a machine with no Bluetooth radio, no Android phone and no
 emulator. So:
 
+- Check the adapter walks the handshake one step at a time, names the step that
+  failed and keeps the reply, and copies the whole thing so it can be sent to
+  someone who can read it. On a cheap clone this is the difference between "it does
+  not connect" and a line that says which command was refused.
 - If a connection fails, the app shows the conversation it had with the adapter,
   command by command, instead of a one-line error. That is deliberate: it is the
   only way a failure on a clone adapter can be diagnosed from a distance.

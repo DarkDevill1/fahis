@@ -60,4 +60,10 @@
     <string name="clear_confirm">Clear them</string>
     <string name="clear_cancel">Keep them</string>
     <string name="clear_done">The module confirmed the clear. Readiness monitors will need a drive cycle.</string>
+    <string name="self_test">Check the adapter</string>
+    <string name="self_test_title">Adapter check</string>
+    <string name="self_test_copy">Copy the result</string>
+    <string name="self_test_copied">Copied</string>
+    <string name="self_test_all_passed">Every step passed. The adapter and the car both answered.</string>
+    <string name="self_test_stopped">Stopped at: %1$s</string>
 </resources>

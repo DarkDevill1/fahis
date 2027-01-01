@@ -60,4 +60,10 @@
     <string name="clear_confirm">امسحها</string>
     <string name="clear_cancel">اتركها</string>
     <string name="clear_done">الوحدة أكدت المسح. الفحوصات ستحتاج دورة سير.</string>
+    <string name="self_test">افحص الوصلة</string>
+    <string name="self_test_title">فحص الوصلة</string>
+    <string name="self_test_copy">انسخ النتيجة</string>
+    <string name="self_test_copied">تم النسخ</string>
+    <string name="self_test_all_passed">كل الخطوات نجحت. الوصلة والسيارة ردتا.</string>
+    <string name="self_test_stopped">توقف عند: %1$s</string>
 </resources>

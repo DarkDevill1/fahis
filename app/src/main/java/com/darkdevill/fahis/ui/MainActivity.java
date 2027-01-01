@@ -30,6 +30,7 @@ import android.widget.Toast;
 
 import com.darkdevill.fahis.R;
 import com.darkdevill.fahis.elm.Elm327;
+import com.darkdevill.fahis.diag.SelfTest;
 import com.darkdevill.fahis.elm.LoggingTransport;
 import com.darkdevill.fahis.elm.Transport;
 import com.darkdevill.fahis.obd.Obd2;
@@ -73,6 +74,7 @@ public class MainActivity extends Activity {
     private LoggingTransport log;
     private Obd2 obd;
     private volatile boolean liveRunning;
+    private boolean selfTestWanted;
 
     private TextView valueAdapter;
     private TextView valueProtocol;
@@ -126,6 +128,7 @@ public class MainActivity extends Activity {
         connectButton.setOnClickListener(view -> chooseAdapter());
         findViewById(R.id.share_button).setOnClickListener(view -> shareReport());
         findViewById(R.id.usb_button).setOnClickListener(view -> connectUsb());
+        findViewById(R.id.selftest_button).setOnClickListener(view -> chooseAdapterForSelfTest());
         findViewById(R.id.clear_button).setOnClickListener(view -> confirmClear());
         findViewById(R.id.history_button).setOnClickListener(view ->
                 startActivity(new Intent(this, HistoryActivity.class)));
@@ -161,6 +164,50 @@ public class MainActivity extends Activity {
         startSession(new DemoTransport(), "demo car (ELM327 v1.5)");
     }
 
+    /** Run the handshake step by step instead of connecting, and show where it stopped. */
+    private void chooseAdapterForSelfTest() {
+        selfTestWanted = true;
+        chooseAdapter();
+        selfTestWanted = false;
+    }
+
+    private void runSelfTest(BluetoothDevice device) {
+        valueAdapter.setText(getString(R.string.connecting));
+        worker.execute(() -> {
+            LoggingTransport transcript = null;
+            try {
+                BluetoothSocket socket = device.createRfcommSocketToServiceRecord(SPP);
+                socket.connect();
+                BluetoothTransport bluetooth = new BluetoothTransport(socket);
+                transcript = new LoggingTransport(bluetooth);
+                java.util.List<SelfTest.Step> steps = SelfTest.run(transcript);
+                SelfTest.Step failure = SelfTest.firstFailure(steps);
+                String summary = failure == null
+                        ? getString(R.string.self_test_all_passed)
+                        : getString(R.string.self_test_stopped, failure.name);
+                String report = SelfTest.report(steps);
+                String finalSummary = summary;
+                runOnUi(() -> {
+                    Intent intent = new Intent(this, SelfTestActivity.class);
+                    intent.putExtra(SelfTestActivity.EXTRA_SUMMARY, finalSummary);
+                    intent.putExtra(SelfTestActivity.EXTRA_REPORT, report);
+                    startActivity(intent);
+                    valueAdapter.setText(getString(R.string.not_connected));
+                });
+                bluetooth.close();
+            } catch (Exception error) {
+                String message = error.getMessage() == null ? error.toString() : error.getMessage();
+                String extra = transcript == null ? "" : "\n\n" + transcript.transcript();
+                runOnUi(() -> {
+                    Intent intent = new Intent(this, SelfTestActivity.class);
+                    intent.putExtra(SelfTestActivity.EXTRA_SUMMARY, message);
+                    intent.putExtra(SelfTestActivity.EXTRA_REPORT, extra);
+                    startActivity(intent);
+                });
+            }
+        });
+    }
+
     private void chooseAdapter() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 && checkSelfPermission("android.permission.BLUETOOTH_CONNECT") != PackageManager.PERMISSION_GRANTED) {
@@ -187,7 +234,13 @@ public class MainActivity extends Activity {
         }
         new AlertDialog.Builder(this)
                 .setTitle(R.string.connect)
-                .setItems(names, (dialog, which) -> connectTo(devices.get(which)))
+                .setItems(names, (dialog, which) -> {
+                    if (selfTestWanted) {
+                        runSelfTest(devices.get(which));
+                    } else {
+                        connectTo(devices.get(which));
+                    }
+                })
                 .show();
     }
 
