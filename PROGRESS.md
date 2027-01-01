@@ -78,3 +78,13 @@ See /workspace/toolchain/README.txt. A debug APK builds in about a minute.
    screenshots will have to come from a rendered layout or the user's phone).
 7. Unverifiable here and to be stated plainly in the README: Bluetooth SPP and USB
    serial against a real adapter, and running on a real phone.
+
+## Standing rule from main (Jan 1, 2027)
+
+The daily project continues when there is something real to build. Do not force a
+filler repo on a day when the better work is finishing something the user is
+already waiting on, and when a day is skipped, say why in the report.
+
+The adapter check screen (ui/SelfTestActivity, diag/SelfTest) is what the user will
+be asked to run on his phone. If it is touched, keep the copy-the-result path
+working and keep the step names plain enough that a screenshot alone is enough.
